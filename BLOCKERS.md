@@ -1,0 +1,5 @@
+# Blockers & Pending External Steps
+
+1. **`git` and `gh` CLI are not installed locally** — Verified missing on `PATH` and standard install paths (`C:\Program Files\Git\cmd\git.exe`, `C:\Program Files\GitHub CLI\gh.exe`). Install Git for Windows (or GitHub Desktop / `winget install Git.Git`) to initialize the repo, create `phase-2` / `phase-3` branches, commit, and push to your new public GitHub repo.
+2. **Real-model OpenRouter evaluation (`OPENROUTER_API_KEY`) not run yet** — Requires your free-tier key from https://openrouter.ai/keys placed in local `.env` and GitHub Actions secret `OPENROUTER_API_KEY`. Never paste keys into chat or commit `.env`. Fake-model eval results are reported separately and never misrepresented as real-model results.
+3. **Cloud deployment (Render / Railway) not yet triggered** — `Dockerfile`, `render.yaml`, and `railway.toml` are ready; requires pushing to GitHub and connecting your Render/Railway account to keep the live URL online through **26 Jan 2027**.
