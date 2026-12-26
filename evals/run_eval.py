@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
 from app.agent import GenieAgent  # noqa: E402
 from app.clock import Clock  # noqa: E402
 from app.config import BASE_DIR, Settings  # noqa: E402
-from app.dataset import seed_database  # noqa: E402
+from app.dataset import ensure_dataset_files, seed_database  # noqa: E402
 from app.db import Database  # noqa: E402
 from app.guardrails import dish_conflicts_allergens, dish_satisfies_diet  # noqa: E402
 from app.llm import OpenRouterProvider  # noqa: E402
@@ -93,7 +93,14 @@ def _evaluate_expectation(
 
 
 async def run_eval(provider: str, limit: int, output_path: Path | None) -> dict[str, Any]:
-    intents_path = BASE_DIR / "data" / "dataset" / "twiggy_genie_v1" / "intents.json"
+    base_cfg = Settings(
+        app_env="eval",
+        dataset_dir=BASE_DIR / "data" / "dataset",
+        llm_provider=provider,
+        fixed_now_iso="2026-12-26T13:30:00+05:30",
+    )
+    dataset_root = ensure_dataset_files(base_cfg)
+    intents_path = dataset_root / "intents.json"
     if not intents_path.is_file():
         raise FileNotFoundError(f"intents.json not found at {intents_path}")
     intents = json.loads(intents_path.read_text(encoding="utf-8"))[:limit]
